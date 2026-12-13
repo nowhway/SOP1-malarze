@@ -3,31 +3,40 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 const char *clrs[] = {
 	"\033[30;47m  \033[0m", "\033[30;42m  \033[0m", "\033[30;43m  \033[0m",
 	"\033[30;44m  \033[0m", "\033[30;45m  \033[0m", "\033[30;46m  \033[0m",
 };
 
-#define ERR(n)                                                                 \
-	(perror(n), fprintf(stderr, "%s in %s : %d\n", n, __FILE__, __LINE__),     \
-	 exit(EXIT_FAILURE))
-
 #define COLORS_SIZE ((int)(sizeof(clrs) / sizeof(clrs[0])))
-#define COMMAND_LEN 16
-#define INSTRUCTIONS_DEF_CAP 16
 
-char** loadLines(const char *path, int *size) {
+void cleanTerminal() {
+	printf("\033[H\033[2J");
+	fflush(stdout);
+}
+void msleep(unsigned int milisec) {
+	time_t sec = (int)(milisec / 1000);
+	milisec = milisec - (sec * 1000);
+	struct timespec req = {0};
+	req.tv_sec = sec;
+	req.tv_nsec = milisec * 1000000L;
+	if (nanosleep(&req, &req))
+		ERR("nanosleep");
+}
+
+char **loadLines(const char *path, int *size) {
 	FILE *file = fopen(path, "r");
 	if (file == NULL)
 		ERR("fopen");
 
 	char **tab = (char **)malloc(sizeof(char *) * INSTRUCTIONS_DEF_CAP);
-  size_t tabSize = INSTRUCTIONS_DEF_CAP;
+	size_t tabSize = INSTRUCTIONS_DEF_CAP;
 	size_t count = 0;
 
 	char *line = NULL;
-  size_t lineLen = COMMAND_LEN;
+	size_t lineLen = COMMAND_LEN;
 
 	ssize_t read = 0;
 	while ((read = getline(&line, &lineLen, file)) != -1) {
@@ -36,10 +45,10 @@ char** loadLines(const char *path, int *size) {
 			ERR("strdup");
 
 		if (count >= tabSize) {
-			tab = realloc(tab, tabSize * 2);
-      if (tab == NULL)
-        ERR("realloc");
-      tabSize *= 2;
+			tab = realloc(tab, tabSize * 2 * sizeof(char *));
+			if (tab == NULL)
+				ERR("realloc");
+			tabSize *= 2;
 		}
 
 		tab[count] = entry;
@@ -52,8 +61,8 @@ char** loadLines(const char *path, int *size) {
 	free(line);
 	fclose(file);
 
-  *size = count;
-  return tab;
+	*size = count;
+	return tab;
 }
 
 canvas *initCanvas() {
@@ -89,8 +98,8 @@ void displayCanvas(canvas *c) {
 }
 
 void setPixel(canvas *c, int i, int j, int p, char *a) {
-	int index = i * SIZE + j;
-	if (index < 0 || index >= PIXELS)
+	int index = i + SIZE * j;
+	if (index < 0 || index >= PIXELS || i < 0 || i >= SIZE || j < 0 || j > SIZE)
 		return;
 
 	pixel *pix = &c->pixels[index];
@@ -99,8 +108,8 @@ void setPixel(canvas *c, int i, int j, int p, char *a) {
 }
 
 pixel *getPixel(canvas *c, int i, int j) {
-	int index = i * SIZE + j;
-	if (index < 0 || index >= PIXELS)
+	int index = i + SIZE * j;
+	if (index < 0 || index >= PIXELS || i < 0 || i >= SIZE || j < 0 || j > SIZE)
 		return NULL;
 
 	return &(c->pixels[index]);

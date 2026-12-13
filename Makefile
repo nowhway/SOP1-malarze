@@ -1,5 +1,5 @@
 COMPILER = cc
-FLAGS = -fsanitize=address,undefined -Wall -Wextra
+FLAGS = -fsanitize=address,undefined -Wall -Wextra -std=gnu11
 
 .PHONY: clean paint all
 
@@ -12,7 +12,7 @@ paint: utils.o main.o
 	${COMPILER} $^ -o $@ ${FLAGS}
 
 utils.o: utils.h utils.c
-	cc -c utils.c
+	${COMPILER} -c utils.c ${FLAGS}
 
 main.o: main.c
-	cc -c main.c
+	${COMPILER} -c main.c ${FLAGS}
