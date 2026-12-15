@@ -21,26 +21,26 @@
 #define INSTRUCTIONS_DEF_CAP 16
 #define REFRESH_TIME 100
 
-typedef struct brush {
+typedef struct Brush {
   int i, j;
   int color_id;
   char* user;
-} brush;
+} Brush;
 
 
-typedef struct pixel {
+typedef struct Pixel {
   int paint_id;
   char* author;
-} pixel;
+} Pixel;
 
-typedef struct canvas {
-  pixel pixels[PIXELS];
-} canvas;
+typedef struct Canvas {
+  Pixel pixels[PIXELS];
+} Canvas;
 
 void cleanTerminal();
 void msleep(unsigned int milisec);
-void displayCanvas(canvas* c);
-pixel* getPixel(canvas* c, int i, int j);
-void setPixel(canvas* c, int i, int j, int p, char* a);
+void displayCanvas(Canvas* c);
+Pixel* getPixel(Canvas* c, int i, int j);
+void setPixel(Canvas* c, int i, int j, int p, char* a);
 char** loadLines(const char* path, int* count);
-canvas* initCanvas();
+Canvas* initCanvas();

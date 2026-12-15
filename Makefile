@@ -1,18 +1,29 @@
 COMPILER = cc
-FLAGS = -fsanitize=address,undefined -Wall -Wextra -std=gnu11
+FLAGS = -fsanitize=address,undefined -Wall -Wextra -std=gnu11 -pthread
 
-.PHONY: clean paint all
+.PHONY: clean paint all cutePainters awesomePainters memePainter
 
-all: clean paint
+
+all: paint
 
 clean:
-	rm *.o paint
+	rm -f *.o paint
+
+memePainter: paint
+	./paint memePainter/meme.txt
+
+cutePainters: paint
+	./paint cutePainters/cat1.txt cutePainters/cat2.txt cutePainters/cat3.txt cutePainters/cat4.txt
+
+awesomePainters: paint
+	./paint awesomePainters/awesome1.txt awesomePainters/awesome2.txt awesomePainters/awesome3.txt
+
 
 paint: utils.o main.o
 	${COMPILER} $^ -o $@ ${FLAGS}
 
-utils.o: utils.h utils.c
-	${COMPILER} -c utils.c ${FLAGS}
+utils.o:  utils.c utils.h
+	${COMPILER} -c $< -o $@ ${FLAGS}
 
-main.o: main.c
-	${COMPILER} -c main.c ${FLAGS}
+main.o: main.c utils.h
+	${COMPILER} -c $< -o $@ ${FLAGS}

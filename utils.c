@@ -7,7 +7,7 @@
 
 const char *clrs[] = {
 	"\033[30;47m  \033[0m", "\033[30;42m  \033[0m", "\033[30;43m  \033[0m",
-	"\033[30;44m  \033[0m", "\033[30;45m  \033[0m", "\033[30;46m  \033[0m",
+	"\033[30;44m  \033[0m", "\033[30;45m  \033[0m", "\033[30;46m  \033[0m","\033[30;40m  \033[0m",
 };
 
 #define COLORS_SIZE ((int)(sizeof(clrs) / sizeof(clrs[0])))
@@ -65,17 +65,17 @@ char **loadLines(const char *path, int *size) {
 	return tab;
 }
 
-canvas *initCanvas() {
-	canvas *c = malloc(sizeof(canvas));
+Canvas *initCanvas() {
+	Canvas *c = malloc(sizeof(Canvas));
 	for (int i = 0; i < PIXELS; i++) {
-		pixel *pix = &c->pixels[i];
+		Pixel *pix = &c->pixels[i];
 		pix->author = NULL;
 		pix->paint_id = 0;
 	}
 	return c;
 }
 
-void displayCanvas(canvas *c) {
+void displayCanvas(Canvas *c) {
 	char line[SIZE * 2 + 3];
 	line[0] = '*';
 	line[SIZE * 2 + 1] = '*';
@@ -86,7 +86,7 @@ void displayCanvas(canvas *c) {
 	for (int i = 0; i < SIZE; i++) {
 		printf("|");
 		for (int j = 0; j < SIZE; j++) {
-			pixel pix = c->pixels[i * SIZE + j];
+			Pixel pix = c->pixels[i * SIZE + j];
 			if (pix.paint_id < 0 || pix.paint_id >= COLORS_SIZE)
 				printf("X");
 			else
@@ -97,17 +97,17 @@ void displayCanvas(canvas *c) {
 	printf("%s\n", line);
 }
 
-void setPixel(canvas *c, int i, int j, int p, char *a) {
+void setPixel(Canvas *c, int i, int j, int p, char *a) {
 	int index = i + SIZE * j;
 	if (index < 0 || index >= PIXELS || i < 0 || i >= SIZE || j < 0 || j > SIZE)
 		return;
 
-	pixel *pix = &c->pixels[index];
+	Pixel *pix = &c->pixels[index];
 	pix->paint_id = p;
 	pix->author = a;
 }
 
-pixel *getPixel(canvas *c, int i, int j) {
+Pixel *getPixel(Canvas *c, int i, int j) {
 	int index = i + SIZE * j;
 	if (index < 0 || index >= PIXELS || i < 0 || i >= SIZE || j < 0 || j > SIZE)
 		return NULL;
