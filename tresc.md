@@ -107,7 +107,7 @@ By: AutorA(<num of pixels>), AutorB(<num of pixels>), ...
     - `> Water was spilled on the canvas while painters were painting!` jeśli użyto **SIGUSR1**
     - `> Painter X was cancelled at Y%` jeśli usunięto malarza, X to jego imię, Y to procent dotychczasowego progresu.
 - Gdy wszyscy malarze zakończą pracę **LUB** zostaną anulowani, program czyści zasoby i wyświetla ten sam co wcześniej raport pod ostatecznym obrazkiem.
-> **jak testować:** dla tego etapu uruchom `make cutePainters`, w oddzielnym terminalu użyj kolejno komend: `pkill -USR1 -x paint` oraz `pkill -USR2 -x paint`. Komendy te wysyłają powyższe sygnału do procesu naszego programu.
+> **jak testować:** dla tego etapu uruchom `make cutePainters`, w oddzielnym terminalu (kiedy malarze malują) użyj kolejno komend: `pkill -USR1 -x paint` oraz `pkill -USR2 -x paint`. Komendy te wysyłają powyższe sygnały do procesu naszego programu.
 
 # Kryteria Punktowania
 - Program dla Etapu X
